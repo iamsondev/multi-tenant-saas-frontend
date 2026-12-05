@@ -1,0 +1,139 @@
+"use client";
+
+import React from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useAuth } from "@/context/AuthProvider";
+import { getVisibleNav, type NavItem, type NavSection } from "@/lib/nav";
+
+interface SidebarProps {
+  open: boolean;
+  onClose: () => void;
+}
+
+export function Sidebar({ open, onClose }: SidebarProps) {
+  const pathname = usePathname();
+  const { me, role, isSuperAdmin, actingTenant, effectiveFeatures } = useAuth();
+
+  const hasTenantContext = isSuperAdmin ? Boolean(actingTenant) : Boolean(me?.tenant);
+  const visibleItems = getVisibleNav(role, effectiveFeatures, hasTenantContext);
+
+  const topItems = visibleItems.filter((item) => !item.section);
+  const sections: NavSection[] = ["Platform", "Workspace"];
+
+  function renderLink(item: NavItem) {
+    const isActive =
+      pathname === item.href || pathname.startsWith(`${item.href}/`);
+    return (
+      <Link
+        key={item.href}
+        href={item.href}
+        onClick={onClose}
+        className={`block rounded-md px-3 py-2 text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+          isActive
+            ? "bg-blue-50 text-blue-700"
+            : "text-gray-700 hover:bg-gray-100 hover:text-gray-900"
+        }`}
+      >
+        {item.label}
+      </Link>
+    );
+  }
+
+  const sidebarContent = (
+    <div className="flex h-full flex-col justify-between bg-white">
+      <div>
+        <div className="flex h-14 items-center justify-between border-b border-gray-200 px-4">
+          <Link
+            href="/dashboard"
+            onClick={onClose}
+            className="text-base font-semibold text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+          >
+            Multi-Tenant SaaS
+          </Link>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close menu"
+            className="rounded-md p-1 text-gray-500 hover:bg-gray-100 hover:text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500 lg:hidden"
+          >
+            <svg
+              className="h-5 w-5"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M6 18L18 6M6 6l12 12"
+              />
+            </svg>
+          </button>
+        </div>
+
+        <nav aria-label="Main navigation" className="space-y-5 p-3">
+          {topItems.length > 0 && (
+            <div className="space-y-1">{topItems.map(renderLink)}</div>
+          )}
+
+          {sections.map((section) => {
+            const sectionItems = visibleItems.filter(
+              (item) => item.section === section
+            );
+            if (sectionItems.length === 0) return null;
+
+            return (
+              <div key={section}>
+                <p className="mb-1.5 px-3 text-xs font-semibold uppercase tracking-wider text-gray-400">
+                  {section}
+                </p>
+                <div className="space-y-1">{sectionItems.map(renderLink)}</div>
+              </div>
+            );
+          })}
+
+          {isSuperAdmin && !actingTenant && (
+            <p className="rounded-md bg-gray-50 px-3 py-2 text-xs text-gray-500">
+              Choose a tenant to see its workspace menu
+            </p>
+          )}
+        </nav>
+      </div>
+
+      {!isSuperAdmin && me?.tenant && (
+        <div className="border-t border-gray-200 p-4 text-xs text-gray-600">
+          <p className="font-medium text-gray-900">{me.tenant.name}</p>
+          <p className="mt-0.5">
+            Plan: <span className="font-medium">{me.plan?.name ?? "None"}</span>
+          </p>
+        </div>
+      )}
+    </div>
+  );
+
+  return (
+    <>
+      {/* Desktop fixed sidebar */}
+      <aside className="hidden w-60 shrink-0 border-r border-gray-200 lg:block">
+        {sidebarContent}
+      </aside>
+
+      {/* Mobile overlay sidebar */}
+      {open && (
+        <div className="fixed inset-0 z-40 flex lg:hidden">
+          <div
+            className="fixed inset-0 bg-black/40"
+            onClick={onClose}
+            aria-hidden="true"
+          />
+          <aside className="relative z-50 w-64 max-w-[80vw] border-r border-gray-200 bg-white shadow-lg">
+            {sidebarContent}
+          </aside>
+        </div>
+      )}
+    </>
+  );
+}
