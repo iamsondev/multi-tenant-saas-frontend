@@ -6,9 +6,9 @@ Lightweight Next.js (App Router) front-end for the Multi-Tenant SaaS Core back-e
 
 | Resource | URL |
 |---|---|
-| Live frontend URL | `<<FILL: Live frontend URL (e.g. https://your-app.vercel.app)>>` |
-| Live backend API URL | `<<FILL: Live backend API URL (e.g. https://your-backend.onrender.com)>>` |
-| Swagger docs URL | `<<FILL: Live backend API URL>>/api/docs` |
+| Live frontend URL | https://multi-tenant-saas-frontend-one.vercel.app |
+| Live backend API URL | https://multi-tenant-saas-backend-26s6.onrender.com |
+| Swagger docs URL | https://multi-tenant-saas-backend-26s6.onrender.com/api/docs |
 | Backend repository URL | `<<FILL: Backend GitHub repository URL>>` |
 
 ## 2. Features
@@ -115,7 +115,7 @@ multi-tenant-saas-frontend/
 ### Setup
 
 ```bash
-git clone <<FILL: Frontend GitHub repository URL>>
+git clone https://github.com/iamsondev/multi-tenant-saas-frontend.git
 cd multi-tenant-saas-frontend
 npm install
 cp .env.example .env.local
