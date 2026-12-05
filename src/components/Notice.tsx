@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect } from "react";
+import { motion } from "framer-motion";
 
 interface NoticeProps {
   variant: "success" | "error";
@@ -26,9 +27,12 @@ export function Notice({
       : "border-red-200 bg-red-50 text-red-800";
 
   return (
-    <div
+    <motion.div
       role="status"
       aria-live="polite"
+      initial={{ opacity: 0, y: -6 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.18, ease: "easeOut" }}
       className={`mb-4 flex items-center justify-between gap-3 rounded-md border px-4 py-2.5 text-sm ${styles}`}
     >
       <p>{message}</p>
@@ -40,6 +44,6 @@ export function Notice({
       >
         Dismiss
       </button>
-    </div>
+    </motion.div>
   );
 }

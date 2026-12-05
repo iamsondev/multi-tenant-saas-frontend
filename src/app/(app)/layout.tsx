@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { motion } from "framer-motion";
 import { useAuth } from "@/context/AuthProvider";
 import { Header } from "@/components/Header";
 import { Sidebar } from "@/components/Sidebar";
@@ -38,7 +39,14 @@ export default function AppShellLayout({
       <div className="flex min-w-0 flex-1 flex-col">
         <Header onMenuClick={() => setSidebarOpen(true)} />
         <TenantBanner />
-        <main className="flex-1 overflow-y-auto p-4 sm:p-6">{children}</main>
+        <motion.main
+          initial={{ opacity: 0, y: 4 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.2, ease: "easeOut" }}
+          className="flex-1 overflow-y-auto p-4 sm:p-6"
+        >
+          {children}
+        </motion.main>
       </div>
     </div>
   );
