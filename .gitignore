@@ -39,3 +39,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+.vercel
+
+FRONTEND_CONTEXT.md
+API_CONTRACT.md
