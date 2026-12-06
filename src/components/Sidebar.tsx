@@ -29,10 +29,10 @@ export function Sidebar({ open, onClose }: SidebarProps) {
         key={item.href}
         href={item.href}
         onClick={onClose}
-        className={`block rounded-lg px-3 py-2 text-sm font-medium transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+        className={`block rounded-lg px-3 py-2 text-sm font-medium transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-indigo-400 ${
           isActive
-            ? "bg-blue-50 text-blue-700 shadow-xs"
-            : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+            ? "bg-indigo-600 text-white shadow-sm"
+            : "text-slate-300 hover:bg-slate-800 hover:text-white"
         }`}
       >
         {item.label}
@@ -41,13 +41,13 @@ export function Sidebar({ open, onClose }: SidebarProps) {
   }
 
   const sidebarContent = (
-    <div className="flex h-full flex-col justify-between bg-white">
+    <div className="flex h-full flex-col justify-between bg-slate-900 text-slate-200">
       <div>
-        <div className="flex h-14 items-center justify-between border-b border-gray-200 px-4">
+        <div className="flex h-14 items-center justify-between border-b border-slate-800 px-4">
           <Link
             href="/dashboard"
             onClick={onClose}
-            className="text-base font-semibold text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="text-base font-semibold tracking-tight text-white focus:outline-none focus:ring-2 focus:ring-indigo-400"
           >
             Multi-Tenant SaaS
           </Link>
@@ -55,7 +55,7 @@ export function Sidebar({ open, onClose }: SidebarProps) {
             type="button"
             onClick={onClose}
             aria-label="Close menu"
-            className="rounded-md p-1 text-gray-500 hover:bg-gray-100 hover:text-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500 lg:hidden"
+            className="rounded-md p-1 text-slate-400 hover:bg-slate-800 hover:text-white focus:outline-none focus:ring-2 focus:ring-indigo-400 lg:hidden"
           >
             <svg
               className="h-5 w-5"
@@ -87,7 +87,7 @@ export function Sidebar({ open, onClose }: SidebarProps) {
 
             return (
               <div key={section}>
-                <p className="mb-1.5 px-3 text-xs font-semibold uppercase tracking-wider text-gray-400">
+                <p className="mb-1.5 px-3 text-xs font-semibold uppercase tracking-wider text-slate-500">
                   {section}
                 </p>
                 <div className="space-y-1">{sectionItems.map(renderLink)}</div>
@@ -96,7 +96,7 @@ export function Sidebar({ open, onClose }: SidebarProps) {
           })}
 
           {isSuperAdmin && !actingTenant && (
-            <p className="rounded-md bg-gray-50 px-3 py-2 text-xs text-gray-500">
+            <p className="rounded-md bg-slate-800/80 px-3 py-2 text-xs text-slate-400">
               Choose a tenant to see its workspace menu
             </p>
           )}
@@ -104,10 +104,10 @@ export function Sidebar({ open, onClose }: SidebarProps) {
       </div>
 
       {!isSuperAdmin && me?.tenant && (
-        <div className="border-t border-gray-200 p-4 text-xs text-gray-600">
-          <p className="font-medium text-gray-900">{me.tenant.name}</p>
+        <div className="border-t border-slate-800 p-4 text-xs text-slate-400">
+          <p className="font-medium text-white">{me.tenant.name}</p>
           <p className="mt-0.5">
-            Plan: <span className="font-medium">{me.plan?.name ?? "None"}</span>
+            Plan: <span className="font-medium text-indigo-300">{me.plan?.name ?? "None"}</span>
           </p>
         </div>
       )}

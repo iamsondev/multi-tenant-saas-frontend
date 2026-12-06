@@ -52,7 +52,7 @@ export function Header({ onMenuClick }: HeaderProps) {
             <span className="text-sm font-medium text-gray-800">
               {me.user.name}
             </span>
-            <span className="rounded bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-700">
+            <span className="rounded-md border border-indigo-200 bg-indigo-50 px-2 py-0.5 text-xs font-medium text-indigo-700">
               {me.user.role}
             </span>
           </div>
